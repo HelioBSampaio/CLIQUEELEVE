@@ -426,7 +426,7 @@ async function importCommissions(file) {
     const status = String(row.status || "pending").trim().toLowerCase();
     if (!marketplace) throw new Error("Linha " + row.__line + ": marketplace inválido.");
     if (!reference) throw new Error("Linha " + row.__line + ": external_reference é obrigatório.");
-    if (Number.isNaN(commission)) throw new Error("Linha " + row.__line + ": commission_value inválido.");
+    if (commission === null || Number.isNaN(commission)) throw new Error("Linha " + row.__line + ": commission_value é obrigatório e deve ser um valor válido.");
     if (sale !== null && Number.isNaN(sale)) throw new Error("Linha " + row.__line + ": sale_value inválido.");
     if (!COMMISSION_STATUSES.includes(status)) throw new Error("Linha " + row.__line + ": status inválido.");
     const productId = row.product_slug ? productBySlug.get(row.product_slug.trim()) : null;
@@ -491,7 +491,7 @@ async function exportCommissions() {
     allRows.push(...(data || []));
     if (!data || data.length < 1000) break;
   }
-  const quote = value => '"' + String(value ?? "").replace(/"/g, '""') + '"';
+  const quote = value => { let cell = String(value ?? ""); if (/^[=+@\\-\\t\\r]/.test(cell)) cell = "'" + cell; return '"' + cell.replace(/"/g, '\"\"') + '"' ; };
   const csv = [fields.join(","), ...allRows.map(row => fields.map(field => quote(row[field])).join(","))].join("\r\n");
   const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
