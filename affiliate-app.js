@@ -491,7 +491,7 @@ async function exportCommissions() {
     allRows.push(...(data || []));
     if (!data || data.length < 1000) break;
   }
-  const quote = value => { let cell = String(value ?? ""); if ("=+@-".includes(cell[0]) || cell.charCodeAt(0) < 32) cell = "'" + cell; return '"' + cell.replace(/"/g, '\"\"') + '"' ; };
+  const quote = value => { let cell = String(value ?? ""); const first = cell.trimStart()[0]; if ("=+@-".includes(first) || cell.charCodeAt(0) < 32) cell = "'" + cell; return '"' + cell.replace(/"/g, '\"\"') + '"' ; };
   const csv = [fields.join(","), ...allRows.map(row => fields.map(field => quote(row[field])).join(","))].join("\r\n");
   const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -539,7 +539,6 @@ $("#admin-toggle").addEventListener("click", async () => {
       $("#public-view").hidden = false;
       button.textContent = "Área administrativa";
       showNotice("Sessão encerrada.", "success");
-      await loadPublic();
       return;
     }
     const { data, error } = await db.auth.getSession();
