@@ -3,89 +3,58 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17132d">
-<title>Clique & Leve | Operação sob demanda</title>
+<meta name="description" content="Clique & Leve — descubra ofertas em marketplaces parceiros.">
+<title>Clique & Leve | Ofertas e achadinhos</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<aside class="sidebar">
-  <a class="brand" href="#inicio"><span class="brand-mark">C&L</span><span><b>CLIQUE & LEVE</b><small>OPERAÇÃO MULTICANAL</small></span></a>
-  <div class="nav-label">GESTÃO</div>
-  <nav>
-    <a class="nav-link active" href="#inicio"><span>▦</span> Visão geral</a>
-    <a class="nav-link" href="#catalogo"><span>▤</span> Catálogo de produtos</a>
-    <a class="nav-link" href="#pedidos"><span>⇄</span> Pedidos</a>
-    <a class="nav-link" href="#fornecedores"><span>♧</span> Fornecedores</a>
-    <a class="nav-link" href="#precificacao"><span>％</span> Precificação</a>
-    <a class="nav-link" href="#canais"><span>◎</span> Marketplaces</a>
-    <a class="nav-link" href="#relatorios"><span>▥</span> Relatórios</a>
-  </nav>
-  <div class="sidebar-bottom"><span class="status-dot"></span> Ambiente de demonstração<small>Integrações aguardando credenciais</small></div>
-</aside>
-<main>
-<header class="topbar"><div><div class="eyebrow">CENTRAL DE OPERAÇÕES</div><h1 id="page-title">Visão geral</h1><p>Venda sob demanda, sem estoque próprio.</p></div><div class="top-actions"><span class="demo-pill">● DEMONSTRAÇÃO</span><div class="avatar">A</div></div></header>
-<div class="alert"><b>Modelo de operação: sob demanda</b><span>Os produtos são ofertados conforme disponibilidade do fornecedor. Confirme estoque, prazo e condições antes de aceitar cada pedido. Dados exibidos são demonstrativos.</span></div>
-<section id="inicio" class="section">
-  <div class="section-heading"><div><div class="eyebrow">RESUMO DA OPERAÇÃO</div><h2>Indicadores</h2></div><span class="muted">Dados ilustrativos · não são vendas reais</span></div>
-  <div class="metrics">
-    <article class="metric"><span>Vendas do mês</span><strong id="metric-sales">R$ 0,00</strong><small>Pedidos de demonstração não contabilizados</small></article>
-    <article class="metric"><span>Pedidos em andamento</span><strong id="metric-orders">0</strong><small>Pedidos aguardando processamento</small></article>
-    <article class="metric"><span>Lucro estimado</span><strong id="metric-profit">R$ 0,00</strong><small>Após custos e taxas cadastrados</small></article>
-    <article class="metric"><span>Produtos no catálogo</span><strong id="metric-products">3</strong><small>Itens sem estoque próprio</small></article>
-  </div>
-  <div class="dashboard-grid">
-    <article class="panel"><div class="panel-head"><div><h3>Fluxo de um pedido</h3><p>Da venda até a entrega</p></div><span class="tag purple">SOB DEMANDA</span></div>
-      <div class="workflow"><div><i>1</i><b>Venda recebida</b><small>Marketplace</small></div><span>→</span><div><i>2</i><b>Validar fornecedor</b><small>Preço e disponibilidade</small></div><span>→</span><div><i>3</i><b>Solicitar envio</b><small>Expedição do parceiro</small></div><span>→</span><div><i>4</i><b>Acompanhar</b><small>Rastreio e entrega</small></div></div>
-    </article>
-    <article class="panel"><div class="panel-head"><div><h3>Saúde dos canais</h3><p>Conexões ainda não autorizadas</p></div><a href="#canais" class="text-link">Configurar →</a></div>
-      <div class="channel-status"><span>Mercado Livre</span><b class="pending">Pendente</b></div><div class="channel-status"><span>Shopee</span><b class="pending">Pendente</b></div><div class="channel-status"><span>TikTok Shop</span><b class="pending">Pendente</b></div><div class="channel-status"><span>SHEIN</span><b class="pending">Pendente</b></div>
-    </article>
-  </div>
-  <article class="panel table-panel"><div class="panel-head"><div><h3>Atividade recente</h3><p>Pedidos cadastrados nesta demonstração</p></div><a href="#pedidos" class="text-link">Ver pedidos →</a></div><div id="recent-orders" class="empty-state">Nenhum pedido registrado. Use “Novo pedido” para testar o fluxo.</div></article>
-</section>
-<section id="catalogo" class="section">
- <div class="section-heading"><div><div class="eyebrow">PRODUTOS E OFERTAS</div><h2>Catálogo de produtos</h2><p>Cadastre produtos de fornecedores e defina seu preço de venda.</p></div><button class="primary" id="add-product">＋ Novo produto</button></div>
- <div class="toolbar"><input id="product-search" placeholder="Buscar produto ou fornecedor…"><select id="product-filter"><option value="all">Todas as disponibilidades</option><option value="available">Disponível</option><option value="check">Consultar fornecedor</option><option value="unavailable">Indisponível</option></select></div>
- <div class="product-grid" id="product-grid"></div>
-</section>
-<section id="pedidos" class="section">
- <div class="section-heading"><div><div class="eyebrow">VENDAS E EXPEDIÇÃO</div><h2>Gestão de pedidos</h2><p>Registre e acompanhe cada etapa do atendimento sob demanda.</p></div><button class="primary" id="add-order">＋ Novo pedido</button></div>
- <div class="toolbar"><input id="order-search" placeholder="Buscar número ou produto…"><select id="order-filter"><option value="all">Todos os status</option><option>Recebido</option><option>Validar fornecedor</option><option>Aguardando envio</option><option>Enviado</option><option>Entregue</option><option>Cancelado</option></select></div>
- <div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Produto</th><th>Canal</th><th>Valor</th><th>Status</th><th>Ação</th></tr></thead><tbody id="orders-body"><tr><td colspan="6" class="empty-cell">Nenhum pedido registrado.</td></tr></tbody></table></div>
- <p class="hint">A confirmação de disponibilidade com o fornecedor deve ocorrer antes da compra/expedição. O painel não confirma pedidos automaticamente nos marketplaces.</p>
-</section>
-<section id="fornecedores" class="section">
- <div class="section-heading"><div><div class="eyebrow">REDE DE PARCEIROS</div><h2>Fornecedores</h2><p>Controle contatos, prazos e disponibilidade informada pelos parceiros.</p></div><button class="primary" id="add-supplier">＋ Novo fornecedor</button></div>
- <div class="table-wrap"><table><thead><tr><th>Fornecedor</th><th>Contato</th><th>Prazo médio</th><th>Produtos</th><th>Situação</th></tr></thead><tbody id="suppliers-body"></tbody></table></div>
- <p class="hint">A disponibilidade é uma informação fornecida pelo parceiro e precisa ser atualizada/confirmada. Não representa estoque próprio da Clique & Leve.</p>
-</section>
-<section id="precificacao" class="section">
- <div class="section-heading"><div><div class="eyebrow">FORMAÇÃO DE PREÇO</div><h2>Calculadora de preço e margem</h2><p>Simule a margem considerando custo do fornecedor, taxas e despesas.</p></div></div>
- <article class="panel calculator">
-  <label>Preço de venda (R$)<input id="calc-sale" type="number" min="0" step=".01" value="99.90"></label>
-  <label>Custo do fornecedor (R$)<input id="calc-cost" type="number" min="0" step=".01" value="52.00"></label>
-  <label>Taxa do canal (%)<input id="calc-fee" type="number" min="0" max="100" step=".1" value="16"></label>
-  <label>Outras despesas (R$)<input id="calc-extra" type="number" min="0" step=".01" value="5"></label>
-  <div class="calc-result"><small>Lucro estimado por venda</small><strong id="calc-profit">R$ 26,92</strong><span id="calc-margin">Margem estimada: 27,0%</span></div>
- </article>
- <p class="hint">Simulação simplificada. Inclua impostos, frete, anúncios, devoluções e tarifas específicas de cada canal antes de definir o preço real.</p>
-</section>
-<section id="canais" class="section">
- <div class="section-heading"><div><div class="eyebrow">CONTAS E AUTORIZAÇÕES</div><h2>Marketplaces</h2><p>Cadastre suas contas e, depois, autorize as integrações oficiais.</p></div></div>
- <div class="market-grid">
-  <article class="market-card"><div class="market-logo ml">M</div><span class="pending">Não conectado</span><h3>Mercado Livre</h3><p>Cadastro de vendedor e autorização de aplicativo são etapas separadas.</p><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/registration">Cadastro de vendedor ↗</a><a target="_blank" rel="noopener" href="https://developers.mercadolivre.com.br/pt_br">Portal de desenvolvedores ↗</a></article>
-  <article class="market-card"><div class="market-logo sh">S</div><span class="pending">Não conectado</span><h3>Shopee</h3><p>Crie a loja e verifique os requisitos atuais de acesso à Open Platform.</p><a target="_blank" rel="noopener" href="https://seller.shopee.com.br/">Central do Vendedor ↗</a><a target="_blank" rel="noopener" href="https://open.shopee.com/">Open Platform ↗</a></article>
-  <article class="market-card"><div class="market-logo tt">♪</div><span class="pending">Não conectado</span><h3>TikTok Shop</h3><p>Cadastro de vendedor e aprovação de integração dependem das regras do Brasil.</p><a target="_blank" rel="noopener" href="https://seller-br.tiktok.com/account/register">Cadastro de vendedor ↗</a><a target="_blank" rel="noopener" href="https://partner.tiktokshop.com/">Partner Center ↗</a></article>
-  <article class="market-card"><div class="market-logo shein">S</div><span class="pending">Não conectado</span><h3>SHEIN</h3><p>Solicite cadastro e consulte os requisitos da Open Platform.</p><a target="_blank" rel="noopener" href="https://seller-br.shein.com/step/">Cadastro de vendedor ↗</a><a target="_blank" rel="noopener" href="https://open.sheincorp.com/pt">Open Platform ↗</a></article>
- </div>
- <div class="alert secondary-alert"><b>Integrações em preparação</b><span>Este protótipo ainda não acessa contas, não publica anúncios e não sincroniza pedidos. Para ativar, serão necessários cadastros aprovados, credenciais oficiais, backend seguro e testes de cada API.</span></div>
-</section>
-<section id="relatorios" class="section">
- <div class="section-heading"><div><div class="eyebrow">DESEMPENHO</div><h2>Relatórios</h2><p>Indicadores financeiros serão calculados a partir dos pedidos sincronizados ou registrados.</p></div></div>
- <div class="metrics"><article class="metric"><span>Ticket médio</span><strong id="report-ticket">R$ 0,00</strong><small>Receita / pedidos válidos</small></article><article class="metric"><span>Receita registrada</span><strong id="report-revenue">R$ 0,00</strong><small>Pedidos não cancelados</small></article><article class="metric"><span>Lucro estimado</span><strong id="report-profit">R$ 0,00</strong><small>Com custos cadastrados</small></article><article class="metric"><span>Taxa de cancelamento</span><strong id="report-cancel">0%</strong><small>Pedidos cancelados / total</small></article></div>
- <p class="hint">Relatórios demonstrativos. A apuração real dependerá da conciliação de taxas, pagamentos, reembolsos e custos logísticos.</p>
-</section>
-<footer>© Clique & Leve · Plataforma de gestão de vendas sob demanda</footer>
+<header class="site-header">
+  <a class="brand" href="#home"><span class="brand-mark">C&L</span><span><b>CLIQUE & LEVE</b><small>OFERTAS QUE VALEM A PENA</small></span></a>
+  <nav><a href="#home">Início</a><a href="#catalogo">Ofertas</a><a href="#sobre">Como funciona</a></nav>
+  <button class="outline" id="admin-toggle">Área administrativa</button>
+</header>
+<main id="public-view">
+<section class="hero" id="home"><div><span class="eyebrow">DESCUBRA • COMPARE • ESCOLHA</span><h1>Boas escolhas.<br><em>Ofertas em um só lugar.</em></h1><p>Encontre produtos selecionados e finalize sua compra diretamente no marketplace parceiro.</p><a class="primary" href="#catalogo">Explorar ofertas <span>→</span></a><small class="disclosure">A Clique & Leve pode receber comissão por compras elegíveis feitas pelos nossos links.</small></div><div class="hero-art"><div class="orb">C&L</div><div class="floating f1">✦ Ofertas selecionadas</div><div class="floating f2">↗ Compra no marketplace</div></div></section>
+<section class="section" id="catalogo"><div class="section-title"><div><span class="eyebrow">VITRINE</span><h2>Produtos em destaque</h2><p>Explore nossa seleção de produtos.</p></div><input id="search" type="search" placeholder="Buscar produto..."></div>
+<div class="filters" id="filters"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Eletrônicos">Eletrônicos</button><button class="filter" data-filter="Casa">Casa</button><button class="filter" data-filter="Moda">Moda</button><button class="filter" data-filter="Beleza">Beleza</button></div>
+<div class="products" id="products"></div>
+<p class="note">Preços, disponibilidade, condições e entrega são definidos pelo marketplace e podem mudar. Confira os detalhes antes de comprar.</p></section>
+<section class="how" id="sobre"><span class="eyebrow">SIMPLES ASSIM</span><h2>Você encontra aqui.<br>Compra onde preferir.</h2><div class="steps"><article><b>01</b><h3>Descubra</h3><p>Navegue pela seleção de produtos e ofertas.</p></article><article><b>02</b><h3>Escolha</h3><p>Veja as informações e acesse o marketplace parceiro.</p></article><article><b>03</b><h3>Compre com segurança</h3><p>O pagamento e a entrega são tratados diretamente pelo marketplace.</p></article></div></section>
 </main>
-<dialog id="modal"><form method="dialog" id="modal-form"><div class="modal-head"><h3 id="modal-title">Novo cadastro</h3><button class="close" value="cancel" aria-label="Fechar">×</button></div><div id="modal-fields" class="modal-fields"></div><div class="modal-actions"><button class="ghost" value="cancel">Cancelar</button><button class="primary" id="modal-save" value="default">Salvar</button></div></form></dialog>
-<script src="app.js"></script>
+<main id="admin-view" hidden><section class="admin-head"><div><span class="eyebrow">PAINEL PRIVADO • DEMONSTRAÇÃO LOCAL</span><h1>Central de afiliados</h1><p>Gerencie produtos, links e acompanhe os cliques registrados neste navegador.</p></div><button class="primary" id="add-product">＋ Cadastrar produto</button></section>
+<div class="stats"><article><small>Produtos publicados</small><strong id="stat-products">0</strong></article><article><small>Cliques registrados</small><strong id="stat-clicks">0</strong></article><article><small>Comissões reportadas</small><strong>—</strong><small>Importação ainda não configurada</small></article></div>
+<section class="admin-panel"><div class="section-title"><div><h2>Catálogo e links</h2><p>Cadastre a URL de afiliado fornecida pelo programa oficial.</p></div></div><div class="table-wrap"><table><thead><tr><th>Produto</th><th>Canal</th><th>Preço informativo</th><th>Cliques</th><th>Status</th><th>Ações</th></tr></thead><tbody id="admin-products"></tbody></table></div></section>
+<section class="admin-panel"><h2>Comissões</h2><p>As comissões não são calculadas a partir dos cliques. Importe os relatórios oficiais de cada programa para registrar valores e status reais.</p><span class="tag">Integração pendente</span></section>
+</main>
+<footer><a class="brand" href="#home"><span class="brand-mark">C&L</span><b>CLIQUE & LEVE</b></a><p>Uma vitrine independente de ofertas. A compra é concluída no marketplace de origem.</p><small>© 2026 Clique & Leve • <a href="#sobre">Como funciona</a> • <a href="mailto:contato@cliqueeleve.com.br">Contato</a></small></footer>
+<dialog id="product-dialog"><form method="dialog" id="product-form"><div class="dialog-head"><h2 id="dialog-title">Novo produto</h2><button class="close" value="cancel" aria-label="Fechar">×</button></div>
+<label>Nome do produto<input name="name" required maxlength="100" placeholder="Ex.: Fone bluetooth"></label>
+<label>Categoria<select name="category"><option>Eletrônicos</option><option>Casa</option><option>Moda</option><option>Beleza</option><option>Outros</option></select></label>
+<label>Marketplace<select name="marketplace"><option>Mercado Livre</option><option>Shopee</option><option>TikTok Shop</option><option>SHEIN</option></select></label>
+<label>Preço informativo (R$)<input name="price" type="number" min="0" step=".01" placeholder="0,00"></label>
+<label>Imagem (URL https)<input name="image" type="url" placeholder="https://..."></label>
+<label>Link de afiliado (URL https)<input name="affiliateUrl" type="url" required placeholder="Cole seu link oficial de afiliado"></label>
+<div class="dialog-actions"><button class="outline" value="cancel">Cancelar</button><button class="primary" id="save-product" value="default">Salvar produto</button></div></form></dialog>
+<script>
+const demo = [
+{id:"d1",name:"Produto em destaque",category:"Eletrônicos",marketplace:"Mercado Livre",price:0,image:"",affiliateUrl:"",clicks:0,demo:true},
+{id:"d2",name:"Achadinho para sua casa",category:"Casa",marketplace:"Shopee",price:0,image:"",affiliateUrl:"",clicks:0,demo:true},
+{id:"d3",name:"Novidades e tendências",category:"Moda",marketplace:"SHEIN",price:0,image:"",affiliateUrl:"",clicks:0,demo:true}
+];
+let products=JSON.parse(localStorage.getItem("cl_products")||"null")||demo;
+let filter="Todos", editing=null;
+const $=s=>document.querySelector(s), money=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function save(){localStorage.setItem("cl_products",JSON.stringify(products));render()}
+function card(p){const img=p.image?'<img src="'+escapeHtml(p.image)+'" alt="">':'<div class="placeholder">C&L</div>';return '<article class="product-card">'+img+'<div class="product-info"><span class="tag">'+escapeHtml(p.marketplace)+'</span><h3>'+escapeHtml(p.name)+'</h3><small>'+escapeHtml(p.category)+'</small><strong>'+(p.price>0?money(p.price):'Consulte a oferta')+'</strong><a class="buy '+(!p.affiliateUrl?'disabled':'')+'" '+(p.affiliateUrl?'href="/go/'+encodeURIComponent(p.id)+'" data-id="'+escapeHtml(p.id)+'" target="_blank" rel="sponsored nofollow noopener"':'aria-disabled="true"')+'>'+(p.affiliateUrl?'Ver oferta no marketplace':'Link ainda não cadastrado')+' ↗</a></div></article>'}
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){const q=($('#search').value||'').toLowerCase();const list=products.filter(p=>(filter==="Todos"||p.category===filter)&&p.name.toLowerCase().includes(q));$('#products').innerHTML=list.map(card).join('')||'<p class="empty">Nenhum produto encontrado.</p>';$('#admin-products').innerHTML=products.map(p=>'<tr><td><b>'+escapeHtml(p.name)+'</b></td><td>'+escapeHtml(p.marketplace)+'</td><td>'+(p.price>0?money(p.price):'—')+'</td><td>'+p.clicks+'</td><td><span class="tag">'+(p.affiliateUrl?'Link cadastrado':'Configurar link')+'</span></td><td><button class="mini" data-edit="'+p.id+'">Editar</button> <button class="mini danger" data-delete="'+p.id+'">Excluir</button></td></tr>').join('');$('#stat-products').textContent=products.filter(p=>p.affiliateUrl).length;$('#stat-clicks').textContent=products.reduce((n,p)=>n+p.clicks,0)}
+$('#search').addEventListener('input',render);$('#filters').addEventListener('click',e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===e.target));render()}});
+$('#admin-toggle').onclick=()=>{const admin=$('#admin-view').hidden;$('#admin-view').hidden=!admin;$('#public-view').hidden=admin;$('#admin-toggle').textContent=admin?'Ver vitrine':'Área administrativa';window.scrollTo(0,0);render()};
+$('#add-product').onclick=()=>openForm(null);
+function openForm(id){editing=id;const p=products.find(x=>x.id===id)||{};const f=$('#product-form');f.reset();f.elements.name.value=p.name||'';f.elements.category.value=p.category||'Eletrônicos';f.elements.marketplace.value=p.marketplace||'Mercado Livre';f.elements.price.value=p.price||'';f.elements.image.value=p.image||'';f.elements.affiliateUrl.value=p.affiliateUrl||'';$('#dialog-title').textContent=id?'Editar produto':'Cadastrar produto';$('#product-dialog').showModal()}
+$('#save-product').onclick=e=>{e.preventDefault();const f=$('#product-form');if(!f.reportValidity())return;const p={id:editing||'p'+Date.now(),name:f.elements.name.value.trim(),category:f.elements.category.value,marketplace:f.elements.marketplace.value,price:Number(f.elements.price.value||0),image:f.elements.image.value.trim(),affiliateUrl:f.elements.affiliateUrl.value.trim(),clicks:products.find(x=>x.id===editing)?.clicks||0};if(!/^https:\/\//i.test(p.affiliateUrl)){alert('Use um link HTTPS oficial do programa de afiliados.');return}products=editing?products.map(x=>x.id===editing?p:x):[p,...products];save();$('#product-dialog').close() };
+$('#admin-products').addEventListener('click',e=>{if(e.target.dataset.edit)openForm(e.target.dataset.edit);if(e.target.dataset.delete&&confirm('Excluir este produto?')){products=products.filter(p=>p.id!==e.target.dataset.delete);save()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-id]');if(a){const p=products.find(x=>x.id===a.dataset.id);if(p){p.clicks++;save()}}});
+render();
+</script>
 </body></html>
