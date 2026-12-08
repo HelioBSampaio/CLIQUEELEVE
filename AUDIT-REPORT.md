@@ -38,6 +38,14 @@ A página ativa é `index.html`. Ela carrega somente `affiliate-app.js`, `supaba
 13. Sincronização do código-fonte versionado da Edge Function `go` com a versão ativa no Supabase, preservando CORS e allowlist de destinos; nenhuma implantação foi feita.
 14. Documentação do formato CSV e dos fluxos administrativos em `ADMIN-SETUP.md`.
 
+## Quantidade de placeholders encontrados
+
+- **1 placeholder funcional na interface ativa:** a área de comissões marcada como integração pendente; foi substituída por importação e exportação CSV reais.
+- **8 URLs de afiliado vazias em dados legados:** os oito itens de exemplo em `products.js`; esse arquivo não é carregado pela página ativa.
+- **1 padrão de fallback desabilitado em código legado:** `script.js` exibe “Link em breve” quando os dados legados não possuem link. Também não é carregado pela página ativa.
+- **0 links vazios ou `href="#"` na interface ativa.**
+- **0 botões estáticos sem conexão de evento na interface ativa.**
+
 ## Contagem estática após as correções
 
 | Verificação | Resultado |
