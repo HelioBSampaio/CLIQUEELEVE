@@ -348,10 +348,10 @@ async function saveCampaign(event) {
 async function deleteCampaign(id) {
   if (!isAdmin || !confirm("Excluir esta campanha? Os produtos vinculados permanecerão no catálogo, mas ficarão sem campanha.")) return;
   try {
-    const { data: linkedProducts, error: lookupError } = await db.from("affiliate_products")
+    const { count: linkedCount, error: lookupError } = await db.from("affiliate_products")
       .select("id", { count: "exact", head: true }).eq("campaign_id", id);
     if (lookupError) throw lookupError;
-    if ((linkedProducts?.count || 0) > 0) {
+    if ((linkedCount || 0) > 0) {
       const { error: detachError } = await db.from("affiliate_products")
         .update({ campaign_id: null, updated_at: new Date().toISOString() }).eq("campaign_id", id);
       if (detachError) throw detachError;
