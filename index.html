@@ -35,26 +35,8 @@
 <label>Imagem (URL https)<input name="image" type="url" placeholder="https://..."></label>
 <label>Link de afiliado (URL https)<input name="affiliateUrl" type="url" required placeholder="Cole seu link oficial de afiliado"></label>
 <div class="dialog-actions"><button class="outline" value="cancel">Cancelar</button><button class="primary" id="save-product" value="default">Salvar produto</button></div></form></dialog>
-<script>
-const demo = [
-{id:"d1",name:"Produto em destaque",category:"Eletrônicos",marketplace:"Mercado Livre",price:0,image:"",affiliateUrl:"",clicks:0,demo:true},
-{id:"d2",name:"Achadinho para sua casa",category:"Casa",marketplace:"Shopee",price:0,image:"",affiliateUrl:"",clicks:0,demo:true},
-{id:"d3",name:"Novidades e tendências",category:"Moda",marketplace:"SHEIN",price:0,image:"",affiliateUrl:"",clicks:0,demo:true}
-];
-let products=JSON.parse(localStorage.getItem("cl_products")||"null")||demo;
-let filter="Todos", editing=null;
-const $=s=>document.querySelector(s), money=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-function save(){localStorage.setItem("cl_products",JSON.stringify(products));render()}
-function card(p){const img=p.image?'<img src="'+escapeHtml(p.image)+'" alt="">':'<div class="placeholder">C&L</div>';return '<article class="product-card">'+img+'<div class="product-info"><span class="tag">'+escapeHtml(p.marketplace)+'</span><h3>'+escapeHtml(p.name)+'</h3><small>'+escapeHtml(p.category)+'</small><strong>'+(p.price>0?money(p.price):'Consulte a oferta')+'</strong><a class="buy '+(!p.affiliateUrl?'disabled':'')+'" '+(p.affiliateUrl?'href="'+escapeHtml(p.affiliateUrl)+'" data-id="'+escapeHtml(p.id)+'" target="_blank" rel="sponsored nofollow noopener"':'aria-disabled="true"')+'>'+(p.affiliateUrl?'Ver oferta no marketplace':'Link ainda não cadastrado')+' ↗</a></div></article>'}
-function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){const q=($('#search').value||'').toLowerCase();const list=products.filter(p=>(filter==="Todos"||p.category===filter)&&p.name.toLowerCase().includes(q));$('#products').innerHTML=list.map(card).join('')||'<p class="empty">Nenhum produto encontrado.</p>';$('#admin-products').innerHTML=products.map(p=>'<tr><td><b>'+escapeHtml(p.name)+'</b></td><td>'+escapeHtml(p.marketplace)+'</td><td>'+(p.price>0?money(p.price):'—')+'</td><td>'+p.clicks+'</td><td><span class="tag">'+(p.affiliateUrl?'Link cadastrado':'Configurar link')+'</span></td><td><button class="mini" data-edit="'+p.id+'">Editar</button> <button class="mini danger" data-delete="'+p.id+'">Excluir</button></td></tr>').join('');$('#stat-products').textContent=products.filter(p=>p.affiliateUrl).length;$('#stat-clicks').textContent=products.reduce((n,p)=>n+p.clicks,0)}
-$('#search').addEventListener('input',render);$('#filters').addEventListener('click',e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===e.target));render()}});
-$('#admin-toggle').onclick=()=>{const admin=$('#admin-view').hidden;$('#admin-view').hidden=!admin;$('#public-view').hidden=admin;$('#admin-toggle').textContent=admin?'Ver vitrine':'Área administrativa';window.scrollTo(0,0);render()};
-$('#add-product').onclick=()=>openForm(null);
-function openForm(id){editing=id;const p=products.find(x=>x.id===id)||{};const f=$('#product-form');f.reset();f.elements.name.value=p.name||'';f.elements.category.value=p.category||'Eletrônicos';f.elements.marketplace.value=p.marketplace||'Mercado Livre';f.elements.price.value=p.price||'';f.elements.image.value=p.image||'';f.elements.affiliateUrl.value=p.affiliateUrl||'';$('#dialog-title').textContent=id?'Editar produto':'Cadastrar produto';$('#product-dialog').showModal()}
-$('#save-product').onclick=e=>{e.preventDefault();const f=$('#product-form');if(!f.reportValidity())return;const p={id:editing||'p'+Date.now(),name:f.elements.name.value.trim(),category:f.elements.category.value,marketplace:f.elements.marketplace.value,price:Number(f.elements.price.value||0),image:f.elements.image.value.trim(),affiliateUrl:f.elements.affiliateUrl.value.trim(),clicks:products.find(x=>x.id===editing)?.clicks||0};if(!/^https:\/\//i.test(p.affiliateUrl)){alert('Use um link HTTPS oficial do programa de afiliados.');return}products=editing?products.map(x=>x.id===editing?p:x):[p,...products];save();$('#product-dialog').close() };
-$('#admin-products').addEventListener('click',e=>{if(e.target.dataset.edit)openForm(e.target.dataset.edit);if(e.target.dataset.delete&&confirm('Excluir este produto?')){products=products.filter(p=>p.id!==e.target.dataset.delete);save()}});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-id]');if(a){const p=products.find(x=>x.id===a.dataset.id);if(p){p.clicks++;save()}}});
-render();
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.55.0"></script>
+<script src="supabase-config.js"></script>
+<dialog id="auth-dialog"><form id="login-form"><div class="dialog-head"><h2>Acesso administrativo</h2><button class="close" type="button" id="close-auth">×</button></div><label>E-mail<input name="email" type="email" required autocomplete="username"></label><label>Senha<input name="password" type="password" required autocomplete="current-password"></label><div class="dialog-actions"><button class="primary" type="submit">Entrar</button></div></form></dialog>
+<script src="affiliate-app.js"></script>
 </body></html>
