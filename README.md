@@ -1,24 +1,24 @@
-# Clique & Leve
+# Clique & Leve — Plataforma de gestão multicanal
 
-Vitrine de produtos afiliados para Shopee, Mercado Livre, SHEIN e Magalu.
+Painel administrativo inicial para centralizar Mercado Livre, TikTok Shop, Shopee e SHEIN.
 
-## Como cadastrar produtos
-1. Abra \`products.js\`.
-2. Edite os produtos de exemplo ou acrescente itens no mesmo formato.
-3. Cole seu link de afiliado completo no campo \`link\`.
-4. Salve. Enquanto o link estiver vazio, o botão ficará desativado.
+## Estado atual
+A interface inicial está preparada para apresentar os quatro canais. Nenhuma conta está conectada ainda; indicadores estão zerados e não representam vendas reais. Os botões de conexão são informativos até a implantação do backend OAuth e dos aplicativos oficiais.
 
-Lojas aceitas: \`Shopee\`, \`Mercado Livre\`, \`Shein\` e \`Magalu\`.
-Categorias: \`Casa\`, \`Eletrônicos\`, \`Moda\`, \`Beleza\` e \`Acessórios\`.
+## Integrações a ativar
+- Mercado Livre: OAuth 2.0, catálogo, pedidos e notificações.
+- TikTok Shop: Partner Center, autorização da loja, produtos e pedidos.
+- Shopee: Open Platform, autorização, catálogo, pedidos e webhooks.
+- SHEIN: Open Platform, aprovação do aplicativo, catálogo, pedidos e logística.
 
-## Publicar com GitHub Pages
-No repositório, abra **Settings → Pages**. Em **Build and deployment**, selecione **Deploy from a branch**, escolha a branch **main** e a pasta **/(root)**, depois clique em **Save**. Aguarde a publicação; o endereço aparecerá nessa mesma seção.
+## Segurança obrigatória
+Não armazene Client Secret, access token, refresh token ou chaves privadas no frontend ou no GitHub. Use secrets do Cloudflare Worker ou cofre seguro no backend. Implemente renovação de tokens, validação de assinatura dos webhooks, idempotência, permissões por usuário e trilha de auditoria.
 
-## Aviso de afiliados
-O site informa que pode receber comissão por compras feitas através de links de afiliado, sem custo adicional para o comprador. Use seus próprios links gerados nos painéis oficiais e confira as regras de cada programa. Este site não é oficial nem endossado pelas lojas citadas.
+## Publicação e backend
+A interface estática pode ser publicada no Cloudflare Pages. Para sincronização real, será necessário backend (Cloudflare Workers), banco/autenticação e endpoints públicos de callback e webhook.
 
-## Personalização
-- Identidade e conteúdo: \`index.html\`
-- Cores e layout: \`style.css\`
-- Produtos e links: \`products.js\`
-- Busca e filtros: \`script.js\`
+## Documentação oficial
+- Mercado Livre: https://developers.mercadolivre.com.br/
+- TikTok Shop: https://partner.tiktokshop.com/docv2
+- Shopee: https://open.shopee.com/
+- SHEIN: https://open.sheincorp.com/pt
