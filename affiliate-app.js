@@ -511,7 +511,6 @@ $("#admin-toggle").addEventListener("click", async () => {
       button.textContent = "Área administrativa";
       showNotice("Sessão encerrada.", "success");
       await loadPublic();
-loadPublic();
       return;
     }
     const { data, error } = await db.auth.getSession();
