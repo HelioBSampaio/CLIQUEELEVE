@@ -2,23 +2,28 @@
 
 Painel administrativo inicial para centralizar Mercado Livre, TikTok Shop, Shopee e SHEIN.
 
-## Estado atual
-A interface inicial está preparada para apresentar os quatro canais. Nenhuma conta está conectada ainda; indicadores estão zerados e não representam vendas reais. Os botões de conexão são informativos até a implantação do backend OAuth e dos aplicativos oficiais.
+## Situação atual
+A interface inicial contém os links oficiais para iniciar os cadastros de vendedor e para acessar os portais de desenvolvedor. Nenhuma loja foi conectada; vendas e pedidos estão zerados. Os links não realizam integração automática.
 
-## Integrações a ativar
-- Mercado Livre: OAuth 2.0, catálogo, pedidos e notificações.
-- TikTok Shop: Partner Center, autorização da loja, produtos e pedidos.
-- Shopee: Open Platform, autorização, catálogo, pedidos e webhooks.
-- SHEIN: Open Platform, aprovação do aplicativo, catálogo, pedidos e logística.
+## Ordem de implantação
+1. Criar e validar as quatro contas de vendedor.
+2. Criar/aprovar os aplicativos de integração nos portais oficiais.
+3. Definir domínio HTTPS, callbacks e webhooks.
+4. Implantar backend Cloudflare Workers, autenticação e banco.
+5. Implementar OAuth/autorizações, armazenamento seguro de tokens e sincronização.
+6. Testar com contas próprias e validar regras de cada canal antes de operar.
 
-## Segurança obrigatória
-Não armazene Client Secret, access token, refresh token ou chaves privadas no frontend ou no GitHub. Use secrets do Cloudflare Worker ou cofre seguro no backend. Implemente renovação de tokens, validação de assinatura dos webhooks, idempotência, permissões por usuário e trilha de auditoria.
+## Segurança
+Nunca inserir Client Secret, access token, refresh token ou credenciais privadas no frontend ou no GitHub. Usar secrets do Cloudflare Workers ou cofre seguro no backend. Implementar state anti-CSRF, criptografia em repouso, validação de assinatura de webhooks, idempotência, trilha de auditoria e minimização de dados pessoais.
 
-## Publicação e backend
-A interface estática pode ser publicada no Cloudflare Pages. Para sincronização real, será necessário backend (Cloudflare Workers), banco/autenticação e endpoints públicos de callback e webhook.
+## Portais
+- Mercado Livre seller: https://www.mercadolivre.com.br/registration
+- Mercado Livre developers: https://developers.mercadolivre.com.br/pt_br
+- TikTok Shop seller: https://seller-br.tiktok.com/account/register
+- TikTok Shop Partner Center: https://partner.tiktokshop.com/
+- Shopee seller center: https://seller.shopee.com.br/
+- Shopee Open Platform: https://open.shopee.com/
+- SHEIN seller: https://seller-br.shein.com/step/
+- SHEIN Open Platform: https://open.sheincorp.com/pt
 
-## Documentação oficial
-- Mercado Livre: https://developers.mercadolivre.com.br/
-- TikTok Shop: https://partner.tiktokshop.com/docv2
-- Shopee: https://open.shopee.com/
-- SHEIN: https://open.sheincorp.com/pt
+Veja [ONBOARDING.md](ONBOARDING.md) para o roteiro detalhado.
