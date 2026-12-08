@@ -258,12 +258,25 @@ async function saveProduct(event) {
 }
 
 async function deleteProduct(id) {
-  if (!isAdmin || !confirm("Tem certeza de que deseja excluir este produto? Esta ação não pode ser desfeita.")) return;
+  if (!isAdmin || !confirm("Excluir este produto? Se houver cliques ou comissões vinculados, ele será arquivado para preservar o histórico.")) return;
   try {
-    const { data, error } = await db.from("affiliate_products").delete().eq("id", id).select("id").single();
-    if (error) throw error;
-    if (!data) throw new Error("O produto não foi encontrado ou não pôde ser excluído.");
-    showNotice("Produto excluído com sucesso.", "success");
+    const [clicks, commissions] = await Promise.all([
+      db.from("affiliate_clicks").select("id", { count: "exact", head: true }).eq("product_id", id),
+      db.from("affiliate_commissions").select("id", { count: "exact", head: true }).eq("product_id", id)
+    ]);
+    if (clicks.error) throw clicks.error;
+    if (commissions.error) throw commissions.error;
+    if ((clicks.count || 0) + (commissions.count || 0) > 0) {
+      const { error } = await db.from("affiliate_products")
+        .update({ status: "archived", updated_at: new Date().toISOString() }).eq("id", id).select("id").single();
+      if (error) throw error;
+      showNotice("Produto arquivado para preservar os registros de cliques e comissões.", "success");
+    } else {
+      const { data, error } = await db.from("affiliate_products").delete().eq("id", id).select("id").single();
+      if (error) throw error;
+      if (!data) throw new Error("O produto não foi encontrado ou não pôde ser excluído.");
+      showNotice("Produto excluído com sucesso.", "success");
+    }
     await loadAdmin();
   } catch (error) {
     reportError("Erro ao excluir o produto: ", error);
@@ -333,12 +346,20 @@ async function saveCampaign(event) {
 }
 
 async function deleteCampaign(id) {
-  if (!isAdmin || !confirm("Excluir esta campanha? Produtos vinculados podem impedir a exclusão.")) return;
+  if (!isAdmin || !confirm("Excluir esta campanha? Os produtos vinculados permanecerão no catálogo, mas ficarão sem campanha.")) return;
   try {
+    const { data: linkedProducts, error: lookupError } = await db.from("affiliate_products")
+      .select("id", { count: "exact", head: true }).eq("campaign_id", id);
+    if (lookupError) throw lookupError;
+    if ((linkedProducts?.count || 0) > 0) {
+      const { error: detachError } = await db.from("affiliate_products")
+        .update({ campaign_id: null, updated_at: new Date().toISOString() }).eq("campaign_id", id);
+      if (detachError) throw detachError;
+    }
     const { data, error } = await db.from("affiliate_campaigns").delete().eq("id", id).select("id").single();
     if (error) throw error;
     if (!data) throw new Error("Campanha não encontrada.");
-    showNotice("Campanha excluída.", "success");
+    showNotice("Campanha excluída. Os produtos vinculados foram preservados.", "success");
     await loadAdmin();
   } catch (error) {
     reportError("Não foi possível excluir a campanha: ", error);
