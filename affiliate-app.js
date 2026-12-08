@@ -451,6 +451,31 @@ async function importCommissions(file) {
   await loadAdmin();
 }
 
+async function exportCommissions() {
+  if (!isAdmin) throw new Error("Acesso administrativo necessário.");
+  const fields = ["marketplace","external_reference","product_id","sale_value","commission_value","currency","status","converted_at","paid_at","created_at"];
+  const allRows = [];
+  for (let offset = 0; ; offset += 1000) {
+    const { data, error } = await db.from("affiliate_commissions").select(fields.join(","))
+      .order("created_at", { ascending: false }).range(offset, offset + 999);
+    if (error) throw error;
+    allRows.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
+  const quote = value => '"' + String(value ?? "").replace(/"/g, '""') + '"';
+  const csv = [fields.join(","), ...allRows.map(row => fields.map(field => quote(row[field])).join(","))].join("\r\n");
+  const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "comissoes-clique-e-leve-" + new Date().toISOString().slice(0, 10) + ".csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  showNotice(allRows.length + " registros exportados.", "success");
+}
+
 function downloadCSVTemplate() {
   const content = "marketplace,external_reference,commission_value,status,sale_value,product_slug,converted_at,paid_at\n";
   const blob = new Blob(["\uFEFF", content], { type: "text/csv;charset=utf-8" });
@@ -545,6 +570,17 @@ $("#admin-products").addEventListener("click", event => {
   if (deleteButton) deleteProduct(deleteButton.dataset.delete);
 });
 $("#download-commission-template").addEventListener("click", downloadCSVTemplate);
+$("#export-commissions").addEventListener("click", async () => {
+  const button = $("#export-commissions");
+  button.disabled = true;
+  try {
+    await exportCommissions();
+  } catch (error) {
+    reportError("Não foi possível exportar as comissões: ", error);
+  } finally {
+    button.disabled = false;
+  }
+});
 $("#import-commissions").addEventListener("click", async () => {
   const input = $("#commission-file");
   if (!input.files?.[0]) return showNotice("Selecione o arquivo CSV de comissões.", "error");
