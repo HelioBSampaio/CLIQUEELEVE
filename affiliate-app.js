@@ -382,7 +382,7 @@ $("#admin-toggle").addEventListener("click", async () => {
       $("#public-view").hidden = false;
       button.textContent = "Área administrativa";
       showNotice("Sessão encerrada.", "success");
-      await $("#current-year").textContent = String(new Date().getFullYear());
+      await loadPublic();
 loadPublic();
       return;
     }
@@ -461,4 +461,5 @@ authSubscription = db.auth.onAuthStateChange((event, session) => {
   }
 }).data.subscription;
 
+$("#current-year").textContent = String(new Date().getFullYear());
 loadPublic();
