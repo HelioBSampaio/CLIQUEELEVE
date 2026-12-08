@@ -1,47 +1,47 @@
-# Clique & Leve — gestão multicanal sob demanda
+# Clique & Leve — central de afiliados mult marketplace
 
-Painel administrativo para uma operação sem estoque próprio: catálogo de fornecedores, formação de preço, pedidos e acompanhamento da expedição, com preparação para Mercado Livre, Shopee, TikTok Shop e SHEIN.
+A Clique & Leve é uma vitrine própria de produtos divulgados por programas oficiais de afiliados. O visitante descobre produtos no site e conclui a compra diretamente no marketplace de origem. A receita da plataforma é a comissão atribuída pelo programa de afiliados, conforme as regras de cada canal.
 
-## O que o protótipo já apresenta
-- Visão geral com indicadores demonstrativos.
-- Catálogo de produtos de fornecedores, disponibilidade informada, custo e preço de venda.
-- Cadastro demonstrativo de fornecedores.
-- Registro de pedidos de teste e avanço manual do fluxo: recebido, validar fornecedor, aguardando envio, enviado e entregue.
-- Calculadora simplificada de preço, lucro e margem.
-- Links para cadastros oficiais dos quatro marketplaces.
-- Layout responsivo para desktop e celular.
+## Modelo de negócio
+- Sem estoque e sem compra de mercadorias.
+- Sem fornecedores para atendimento de pedidos.
+- Sem carrinho, checkout ou processamento de pagamentos de consumidores.
+- Sem gestão de pedidos, expedição, rastreamento ou entrega.
+- Produtos divulgados por links de afiliado autorizados.
+- O marketplace/vendedor processa pagamento e logística.
+- Comissões e conversões só são consideradas confirmadas quando reportadas pelo programa.
 
-## Limitações atuais — importante
-Esta entrega é um protótipo de interface. Os registros de produtos, fornecedores e pedidos ficam apenas na memória da página e são perdidos ao atualizar/reabrir. Não há login, banco de dados, persistência, publicação de anúncios, integração API/OAuth, sincronização de pedidos, pagamento, etiqueta ou rastreamento automático. Os produtos e números iniciais são exemplos fictícios para demonstrar o fluxo; não são fornecedores, ofertas ou vendas reais.
+## Canais planejados
+- Mercado Livre — programa de afiliados/criadores.
+- Shopee — programa de afiliados.
+- TikTok Shop — recursos/programa de afiliados para participantes elegíveis.
+- SHEIN — programa de afiliados.
 
-## Fluxo operacional proposto
-1. Cadastrar fornecedor, produto, custo, prazo e condição de envio.
-2. Confirmar disponibilidade e preço com o fornecedor antes de ofertar/confirmar cada pedido, conforme as regras do canal.
-3. Receber pedido do marketplace por integração oficial ou lançamento manual provisório.
-4. Validar fornecedor, prazo, custo, endereço e política de envio.
-5. Solicitar expedição ao parceiro e registrar rastreio.
-6. Acompanhar entrega, cancelamento, devolução e conciliação financeira.
+A existência de API de seller não significa que exista API de afiliados ou acesso aos dados de comissão. Cada integração dependerá de aprovação, documentação e permissões oficiais. O MVP deve começar com cadastro manual de links e importação de relatórios.
 
-## Próximas etapas técnicas
-1. Definir domínio HTTPS e autenticação administrativa.
-2. Criar backend (por exemplo, Cloudflare Workers) e banco de dados com isolamento por organização.
-3. Persistir produtos, fornecedores, custos, pedidos, eventos e auditoria.
-4. Implementar conectores oficiais individualmente, começando pelo Mercado Livre e Shopee, após cadastro e aprovação.
-5. Adicionar webhooks, idempotência, retentativas, conciliação e alertas de disponibilidade.
-6. Implementar permissões, LGPD, retenção mínima e trilha de auditoria.
-7. Testar fluxo de ponta a ponta em ambiente autorizado antes de ativar vendas reais.
+## Funcionalidades do produto
+- Vitrine pública, categorias, pesquisa e páginas de produto.
+- Botão “Ver oferta no marketplace” com redirecionamento afiliado.
+- Painel administrativo para produtos, links, campanhas e canais.
+- Registro de cliques e relatórios próprios.
+- Importação CSV de relatórios de conversão/comissão.
+- Comissões estimadas, pendentes, aprovadas, canceladas e pagas.
+- Páginas institucionais, aviso de afiliado e privacidade.
 
-## Regras de segurança
-Nunca inserir Client Secret, access token, refresh token, senhas ou dados bancários no frontend ou no GitHub. Guardar segredos no backend (por exemplo, Cloudflare Worker Secrets), criptografar tokens em repouso, validar OAuth state e assinaturas de webhook, mascarar logs e restringir permissões. Não coletar documentos pessoais neste painel de demonstração.
+## Estado do repositório
+O protótipo anterior foi desenvolvido para dropshipping e contém conceitos incompatíveis com o modelo escolhido. Esta especificação passa a ser a referência funcional para a reformulação. Não considerar carrinho, checkout, fornecedores, pedidos, estoque ou rastreamento como requisitos do produto.
 
-## Portais oficiais
-- Mercado Livre seller: https://www.mercadolivre.com.br/registration
-- Mercado Livre developers: https://developers.mercadolivre.com.br/pt_br
-- TikTok Shop seller: https://seller-br.tiktok.com/account/register
-- TikTok Shop Partner Center: https://partner.tiktokshop.com/
-- Shopee seller center: https://seller.shopee.com.br/
-- Shopee Open Platform: https://open.shopee.com/
-- SHEIN seller: https://seller-br.shein.com/step/
-- SHEIN Open Platform: https://open.sheincorp.com/pt
+Consulte [AFFILIATE-MODEL.md](AFFILIATE-MODEL.md) para a especificação funcional e técnica detalhada.
 
-Consulte [ONBOARDING.md](ONBOARDING.md) para o roteiro de cadastro e autorização.
+## Segurança
+- Não armazenar segredos, tokens ou credenciais no frontend ou no GitHub.
+- Usar backend/secret manager para integrações.
+- Validar destinos de redirecionamento com allowlist.
+- Minimizar dados de clique e aplicar retenção adequada.
+- Respeitar LGPD, regras de publicidade e termos de cada programa.
+
+## Portais
+- Mercado Livre Afiliados/Criadores: https://www.mercadolivre.com.br/l/afiliados
+- Shopee: https://affiliate.shopee.com.br/
+- TikTok Shop: https://seller-br.tiktok.com/
+- SHEIN: https://br.shein.com/
