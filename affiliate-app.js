@@ -370,11 +370,13 @@ function parseCSV(text) {
   const rows = [];
   let row = [], field = "", quoted = false;
   const input = text.replace(/^\uFEFF/, "");
+  const firstLine = input.split(/\r?\n/, 1)[0];
+  const delimiter = firstLine.split(";").length > firstLine.split(",").length ? ";" : ",";
   for (let i = 0; i < input.length; i++) {
     const char = input[i], next = input[i + 1];
     if (char === '"' && quoted && next === '"') { field += '"'; i++; }
     else if (char === '"') quoted = !quoted;
-    else if (char === "," && !quoted) { row.push(field.trim()); field = ""; }
+    else if (char === delimiter && !quoted) { row.push(field.trim()); field = ""; }
     else if ((char === "\n" || char === "\r") && !quoted) {
       if (char === "\r" && next === "\n") i++;
       row.push(field.trim()); field = "";
@@ -429,11 +431,17 @@ async function importCommissions(file) {
     if (!COMMISSION_STATUSES.includes(status)) throw new Error("Linha " + row.__line + ": status inválido.");
     const productId = row.product_slug ? productBySlug.get(row.product_slug.trim()) : null;
     if (row.product_slug && !productId) throw new Error("Linha " + row.__line + ": product_slug não encontrado no catálogo.");
+    const parseDate = (value, field) => {
+      if (!value) return null;
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) throw new Error("Linha " + row.__line + ": " + field + " inválida.");
+      return date.toISOString();
+    };
     return {
       marketplace, external_reference: reference, product_id: productId || null,
       sale_value: sale, commission_value: commission, currency: "BRL", status,
-      converted_at: row.converted_at ? new Date(row.converted_at).toISOString() : null,
-      paid_at: row.paid_at ? new Date(row.paid_at).toISOString() : null
+      converted_at: parseDate(row.converted_at, "converted_at"),
+      paid_at: parseDate(row.paid_at, "paid_at")
     };
   });
   const marketplacesInFile = [...new Set(validRows.map(row => row.marketplace))];
