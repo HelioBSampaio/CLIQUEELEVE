@@ -46,7 +46,7 @@ A página ativa é `index.html`. Ela carrega somente `affiliate-app.js`, `supaba
 | Controles de formulário (input/select/textarea) | 18 |
 | IDs HTML | 42 |
 | IDs duplicados | 0 |
-| Referências de IDs no JavaScript sem elemento correspondente | 0 |
+| Referências de IDs no JavaScript sem elemento correspondente | 0 (37 seletores conferidos) |
 | Referências a campos de formulário sem atributo name correspondente | 0 |
 | Links vazios ou `href="#"` | 0 |
 | Alvos de âncoras internas inexistentes | 0 |
@@ -58,10 +58,10 @@ Os botões de produto e campanha em tabelas, e os botões de oferta nos cards, s
 
 - Compilação sintática V8 de `affiliate-app.js`, `app.js`, `script.js` e `products.js`: **PASS**.
 - Verificação de IDs únicos, seletores JS, nomes de campos de formulário e links/âncoras: **PASS**.
-- Teste de fumaça da interface com DOM e cliente Supabase simulados: abertura/fechamento do login, login e abertura do painel, abertura/cancelamento do formulário de produto, abertura/cancelamento do formulário de campanha e validação da ausência de arquivo para importação: **8/8 PASS**.
+- Teste de fumaça da interface com DOM e cliente Supabase simulados: login e abertura do painel, abertura/fechamento dos modais de login/produto/campanha, validação de arquivo obrigatório, envio de cadastro de produto, criação de campanha, upsert de CSV de comissões e logout: **13 verificações PASS** em duas execuções.
 - Verificação de estrutura do banco Supabase, políticas RLS, função de autorização administrativa e Edge Function `go`: **PASS** em consultas de leitura.
 - Confirmação de que a conta administrativa existente está ativa: **PASS**.
-- Nenhuma escrita de teste foi feita no banco; nenhum registro fictício foi inserido.
+- Nenhuma escrita de teste foi feita no banco; nenhum registro fictício foi inserido. O verificador de segurança do Supabase também apontou a proteção contra senhas vazadas desativada; essa configuração de Auth não foi alterada.
 
 ## Limitações que impedem declarar teste ponta a ponta completo
 
