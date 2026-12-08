@@ -12,3 +12,7 @@
 button:disabled{opacity:.55;cursor:not-allowed}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9b83f4;outline-offset:2px}
 @media(max-width:600px){.import-controls{align-items:stretch;flex-direction:column}.import-controls input{width:100%;min-width:0}.import-controls button,.section-title>.outline{width:100%}.app-notice{width:calc(100% - 28px)}}
+
+#product-form,#campaign-form{padding:24px;display:grid;gap:13px}
+#campaign-form label{font-size:12px;font-weight:700;color:#5d586c}
+#campaign-form input,#campaign-form select{display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;margin-top:5px}
