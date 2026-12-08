@@ -9,8 +9,10 @@ const MARKETPLACES = {
 };
 const COMMISSION_STATUSES = ["estimated", "pending", "approved", "paid", "cancelled", "reversed"];
 let products = [];
+let campaigns = [];
 let filter = "Todos";
 let editing = null;
+let editingCampaign = null;
 let isAdmin = false;
 let authSubscription = null;
 
@@ -44,6 +46,23 @@ const formatStatus = (status) => ({
   estimated: "Estimada", pending: "Pendente", approved: "Aprovada",
   paid: "Paga", cancelled: "Cancelada", reversed: "Estornada"
 }[status] || status);
+
+function renderCampaigns() {
+  $("#campaigns-body").innerHTML = campaigns.map(campaign =>
+    '<tr><td><b>' + esc(campaign.name) + '</b></td><td>' + esc(campaign.channel || "Geral") +
+    '</td><td>' + (campaign.starts_at ? new Date(campaign.starts_at).toLocaleDateString("pt-BR") : "—") +
+    ' – ' + (campaign.ends_at ? new Date(campaign.ends_at).toLocaleDateString("pt-BR") : "—") +
+    '</td><td>' + esc(campaign.status) + '</td><td>' +
+    '<button type="button" class="mini" data-campaign-edit="' + esc(campaign.id) + '">Editar</button> ' +
+    '<button type="button" class="mini danger" data-campaign-delete="' + esc(campaign.id) + '">Excluir</button></td></tr>'
+  ).join("") || '<tr><td colspan="5">Nenhuma campanha cadastrada.</td></tr>';
+  const select = $("#product-form").elements.campaignId;
+  const selected = select.value;
+  select.innerHTML = '<option value="">Sem campanha</option>' + campaigns.map(campaign =>
+    '<option value="' + esc(campaign.id) + '">' + esc(campaign.name) + ' (' + esc(campaign.status) + ')</option>'
+  ).join("");
+  if ([...select.options].some(option => option.value === selected)) select.value = selected;
+}
 
 function render() {
   const query = ($("#search").value || "").trim().toLocaleLowerCase("pt-BR");
@@ -126,10 +145,11 @@ async function loadAdmin() {
   render();
   $("#stat-products").textContent = products.filter(product => product.status === "published").length;
 
-  const [clickResult, commissionResult, importResult] = await Promise.all([
+  const [clickResult, commissionResult, importResult, campaignResult] = await Promise.all([
     db.from("affiliate_clicks").select("id", { count: "exact", head: true }),
     db.from("affiliate_commissions").select("id,commission_value,status,marketplace,external_reference,created_at").order("created_at", { ascending: false }).limit(100),
-    db.from("affiliate_commission_imports").select("id,file_name,imported_at,rows_received,rows_imported,status").order("imported_at", { ascending: false }).limit(10)
+    db.from("affiliate_commission_imports").select("id,file_name,imported_at,rows_received,rows_imported,status").order("imported_at", { ascending: false }).limit(10),
+    db.from("affiliate_campaigns").select("*").order("created_at", { ascending: false })
   ]);
   $("#stat-clicks").textContent = clickResult.error ? "—" : (clickResult.count ?? 0);
   if (clickResult.error) console.warn("Não foi possível consultar cliques:", clickResult.error);
@@ -150,6 +170,12 @@ async function loadAdmin() {
     reportError("Falha ao consultar o histórico de importações: ", importResult.error);
     return;
   }
+  if (campaignResult.error) {
+    reportError("Falha ao consultar campanhas: ", campaignResult.error);
+    return;
+  }
+  campaigns = campaignResult.data || [];
+  renderCampaigns();
   $("#import-history").innerHTML = (importResult.data || []).map(row =>
     '<li><b>' + esc(row.file_name || "Arquivo sem nome") + '</b> — ' +
     esc(row.rows_imported) + "/" + esc(row.rows_received) + " registros importados · " +
@@ -168,6 +194,7 @@ function openForm(id) {
   form.elements.price.value = product.price ?? "";
   form.elements.image.value = product.image_url || "";
   form.elements.affiliateUrl.value = product.affiliate_url || "";
+  form.elements.campaignId.value = product.campaign_id || "";
   form.elements.status.value = product.status || "published";
   $("#dialog-title").textContent = id ? "Editar produto" : "Cadastrar produto";
   $("#product-dialog").showModal();
@@ -206,6 +233,7 @@ async function saveProduct(event) {
     price: priceInput ? Number(priceInput) : null,
     image_url: imageUrl || null,
     affiliate_url: affiliateUrl,
+    campaign_id: form.elements.campaignId.value || null,
     status: form.elements.status.value,
     updated_at: new Date().toISOString()
   };
@@ -239,6 +267,81 @@ async function deleteProduct(id) {
     await loadAdmin();
   } catch (error) {
     reportError("Erro ao excluir o produto: ", error);
+  }
+}
+
+function toLocalDateTime(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 16);
+}
+
+function openCampaignForm(id) {
+  editingCampaign = id;
+  const campaign = campaigns.find(item => item.id === id) || {};
+  const form = $("#campaign-form");
+  form.reset();
+  form.elements.name.value = campaign.name || "";
+  form.elements.channel.value = campaign.channel || "Geral";
+  form.elements.source.value = campaign.source || "";
+  form.elements.startsAt.value = toLocalDateTime(campaign.starts_at);
+  form.elements.endsAt.value = toLocalDateTime(campaign.ends_at);
+  form.elements.status.value = campaign.status || "draft";
+  $("#campaign-dialog-title").textContent = id ? "Editar campanha" : "Nova campanha";
+  $("#campaign-dialog").showModal();
+}
+
+async function saveCampaign(event) {
+  event.preventDefault();
+  if (!isAdmin) return showNotice("Entre como administrador para gerenciar campanhas.", "error");
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const startsAt = form.elements.startsAt.value ? new Date(form.elements.startsAt.value).toISOString() : null;
+  const endsAt = form.elements.endsAt.value ? new Date(form.elements.endsAt.value).toISOString() : null;
+  if (startsAt && endsAt && new Date(endsAt) < new Date(startsAt)) {
+    return showNotice("A data final da campanha não pode ser anterior à data inicial.", "error");
+  }
+  const payload = {
+    name: form.elements.name.value.trim(),
+    channel: form.elements.channel.value,
+    source: form.elements.source.value.trim() || null,
+    starts_at: startsAt,
+    ends_at: endsAt,
+    status: form.elements.status.value,
+    updated_at: new Date().toISOString()
+  };
+  const button = $("#save-campaign");
+  button.disabled = true;
+  button.textContent = "Salvando...";
+  try {
+    const result = editingCampaign
+      ? await db.from("affiliate_campaigns").update(payload).eq("id", editingCampaign).select("id").single()
+      : await db.from("affiliate_campaigns").insert(payload).select("id").single();
+    if (result.error) throw result.error;
+    $("#campaign-dialog").close();
+    showNotice(editingCampaign ? "Campanha atualizada." : "Campanha criada.", "success");
+    editingCampaign = null;
+    await loadAdmin();
+  } catch (error) {
+    reportError("Não foi possível salvar a campanha: ", error);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Salvar campanha";
+  }
+}
+
+async function deleteCampaign(id) {
+  if (!isAdmin || !confirm("Excluir esta campanha? Produtos vinculados podem impedir a exclusão.")) return;
+  try {
+    const { data, error } = await db.from("affiliate_campaigns").delete().eq("id", id).select("id").single();
+    if (error) throw error;
+    if (!data) throw new Error("Campanha não encontrada.");
+    showNotice("Campanha excluída.", "success");
+    await loadAdmin();
+  } catch (error) {
+    reportError("Não foi possível excluir a campanha: ", error);
   }
 }
 
@@ -422,6 +525,16 @@ $("#login-form").addEventListener("submit", async event => {
 
 $("#close-auth").addEventListener("click", () => $("#auth-dialog").close());
 $("#add-product").addEventListener("click", () => openForm(null));
+$("#add-campaign").addEventListener("click", () => openCampaignForm(null));
+$("#campaign-form").addEventListener("submit", saveCampaign);
+$("#close-campaign").addEventListener("click", () => $("#campaign-dialog").close());
+$("#cancel-campaign").addEventListener("click", () => $("#campaign-dialog").close());
+$("#campaigns-body").addEventListener("click", event => {
+  const editButton = event.target.closest("[data-campaign-edit]");
+  const deleteButton = event.target.closest("[data-campaign-delete]");
+  if (editButton) openCampaignForm(editButton.dataset.campaignEdit);
+  if (deleteButton) deleteCampaign(deleteButton.dataset.campaignDelete);
+});
 $("#product-form").addEventListener("submit", saveProduct);
 $("#cancel-product").addEventListener("click", () => $("#product-dialog").close());
 $("#close-product").addEventListener("click", () => $("#product-dialog").close());
@@ -456,7 +569,7 @@ authSubscription = db.auth.onAuthStateChange((event, session) => {
       $("#admin-view").hidden = true;
       $("#public-view").hidden = false;
       $("#admin-toggle").textContent = "Área administrativa";
-      loadPublic();
+      setTimeout(() => loadPublic(), 0);
     }
   }
 }).data.subscription;
