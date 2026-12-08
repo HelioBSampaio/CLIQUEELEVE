@@ -1,0 +1,1 @@
+document.querySelectorAll("[data-provider]").forEach(button=>button.addEventListener("click",()=>{alert("A conexão com "+button.dataset.provider+" exige credenciais de aplicativo e autorização oficial da conta vendedora. Esta interface ainda não realiza a conexão. Nunca informe senhas ou tokens aqui.");}));
