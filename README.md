@@ -31,7 +31,7 @@ A existência de API de seller não significa que exista API de afiliados ou ace
 ## Estado do repositório
 O protótipo anterior foi desenvolvido para dropshipping e contém conceitos incompatíveis com o modelo escolhido. Esta especificação passa a ser a referência funcional para a reformulação. Não considerar carrinho, checkout, fornecedores, pedidos, estoque ou rastreamento como requisitos do produto.
 
-Consulte [AFFILIATE-MODEL.md](AFFILIATE-MODEL.md) para a especificação funcional e técnica detalhada.
+Consulte [AFFILIATE-MODEL.md](AFFILIATE-MODEL.md) para a especificação funcional e técnica detalhada e [ADMIN-SETUP.md](ADMIN-SETUP.md) para criar o primeiro acesso administrativo.
 
 ## Segurança
 - Não armazenar segredos, tokens ou credenciais no frontend ou no GitHub.
