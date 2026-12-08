@@ -491,7 +491,7 @@ async function exportCommissions() {
     allRows.push(...(data || []));
     if (!data || data.length < 1000) break;
   }
-  const quote = value => { let cell = String(value ?? ""); if (/^[=+@\\-\\t\\r]/.test(cell)) cell = "'" + cell; return '"' + cell.replace(/"/g, '\"\"') + '"' ; };
+  const quote = value => { let cell = String(value ?? ""); if ("=+@-".includes(cell[0]) || cell.charCodeAt(0) < 32) cell = "'" + cell; return '"' + cell.replace(/"/g, '\"\"') + '"' ; };
   const csv = [fields.join(","), ...allRows.map(row => fields.map(field => quote(row[field])).join(","))].join("\r\n");
   const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
