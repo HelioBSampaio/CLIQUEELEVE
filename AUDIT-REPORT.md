@@ -35,7 +35,8 @@ A página ativa é `index.html`. Ela carrega somente `affiliate-app.js`, `supaba
 10. Exportação paginada das comissões existentes para CSV, com proteção contra fórmulas em células exportadas.
 11. Mensagens de carregamento, sucesso e erro, estados desabilitados, confirmação de ações destrutivas e estilos responsivos para os novos controles.
 12. Inclusão do filtro `Outros` e atualização automática do ano no rodapé.
-13. Documentação do formato CSV e dos fluxos administrativos em `ADMIN-SETUP.md`.
+13. Sincronização do código-fonte versionado da Edge Function `go` com a versão ativa no Supabase, preservando CORS e allowlist de destinos; nenhuma implantação foi feita.
+14. Documentação do formato CSV e dos fluxos administrativos em `ADMIN-SETUP.md`.
 
 ## Contagem estática após as correções
 
@@ -57,6 +58,7 @@ Os botões de produto e campanha em tabelas, e os botões de oferta nos cards, s
 ## Testes executados
 
 - Compilação sintática V8 de `affiliate-app.js`, `app.js`, `script.js` e `products.js`: **PASS**.
+- Parse sintático do código da Edge Function após remover somente as anotações TypeScript (Deno não está instalado no ambiente): **PASS**.
 - Verificação de IDs únicos, seletores JS, nomes de campos de formulário e links/âncoras: **PASS**.
 - Teste de fumaça da interface com DOM e cliente Supabase simulados: login e abertura do painel, abertura/fechamento dos modais de login/produto/campanha, validação de arquivo obrigatório, envio de cadastro de produto, criação de campanha, upsert de CSV de comissões e logout: **13 verificações PASS** em duas execuções.
 - Verificação de estrutura do banco Supabase, políticas RLS, função de autorização administrativa e Edge Function `go`: **PASS** em consultas de leitura.
@@ -68,7 +70,7 @@ Os botões de produto e campanha em tabelas, e os botões de oferta nos cards, s
 - Não foi executado um navegador real nem um teste automatizado cross-browser. O teste de fumaça usou DOM e Supabase simulados; não substitui teste visual e de interação em Chrome, Firefox, Safari ou dispositivos móveis.
 - Não foi possível testar o redirecionamento com um produto real: as tabelas de produtos, campanhas, cliques e comissões estavam sem registros na consulta de auditoria.
 - Não foi possível validar importação contra um arquivo de relatório real de marketplace. O importador segue o modelo CSV documentado e não presume APIs ou formatos proprietários.
-- A Edge Function TypeScript foi inspecionada e consta ativa no Supabase, mas não foi compilada localmente com Deno nem republicada.
+- A Edge Function TypeScript foi inspecionada, consta ativa no Supabase (versão 1) e seu fonte foi sincronizado na branch; não foi compilada localmente com Deno nem republicada.
 - As integrações de comissão via API dos marketplaces continuam dependentes de aprovação, credenciais e documentação oficial de cada programa. A importação manual de CSV agora está conectada.
 - Os artefatos legados de dropshipping continuam no repositório, mas não são carregados pela aplicação ativa.
 
@@ -84,6 +86,7 @@ Os botões de produto e campanha em tabelas, e os botões de oferta nos cards, s
 - `affiliate-app.js`
 - `index.html`
 - `style.css`
+- `supabase/functions/go/index.ts`
 - `ADMIN-SETUP.md`
 - `AUDIT-REPORT.md` (este relatório)
 
