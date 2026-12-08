@@ -312,6 +312,10 @@ async function importCommissions(file) {
       paid_at: row.paid_at ? new Date(row.paid_at).toISOString() : null
     };
   });
+  const marketplacesInFile = [...new Set(validRows.map(row => row.marketplace))];
+  if (marketplacesInFile.length !== 1) {
+    throw new Error("Importe um arquivo por marketplace. Separe o relatório por canal antes de continuar.");
+  }
   const unique = new Set();
   for (const row of validRows) {
     const key = row.marketplace + "|" + row.external_reference;
@@ -320,7 +324,7 @@ async function importCommissions(file) {
   }
   const { data: importRecord, error: importError } = await db.from("affiliate_commission_imports")
     .insert({
-      marketplace: [...new Set(validRows.map(row => row.marketplace))].length === 1 ? validRows[0].marketplace : "Geral",
+      marketplace: validRows[0].marketplace,
       file_name: file.name, rows_received: validRows.length, rows_imported: 0, status: "processing"
     }).select("id").single();
   if (importError) throw importError;
@@ -345,8 +349,7 @@ async function importCommissions(file) {
 }
 
 function downloadCSVTemplate() {
-  const content = "marketplace,external_reference,commission_value,status,sale_value,product_slug,converted_at,paid_at\n" +
-    "Shopee,REFERENCIA-123,12.50,pending,99.90,,2026-12-01T12:00:00Z,\n";
+  const content = "marketplace,external_reference,commission_value,status,sale_value,product_slug,converted_at,paid_at\n";
   const blob = new Blob(["\uFEFF", content], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -379,7 +382,8 @@ $("#admin-toggle").addEventListener("click", async () => {
       $("#public-view").hidden = false;
       button.textContent = "Área administrativa";
       showNotice("Sessão encerrada.", "success");
-      await loadPublic();
+      await $("#current-year").textContent = String(new Date().getFullYear());
+loadPublic();
       return;
     }
     const { data, error } = await db.auth.getSession();
