@@ -1,22 +1,40 @@
-# Clique & Leve — Plataforma de gestão multicanal
+# Clique & Leve — gestão multicanal sob demanda
 
-Painel administrativo inicial para centralizar Mercado Livre, TikTok Shop, Shopee e SHEIN.
+Painel administrativo para uma operação sem estoque próprio: catálogo de fornecedores, formação de preço, pedidos e acompanhamento da expedição, com preparação para Mercado Livre, Shopee, TikTok Shop e SHEIN.
 
-## Situação atual
-A interface inicial contém os links oficiais para iniciar os cadastros de vendedor e para acessar os portais de desenvolvedor. Nenhuma loja foi conectada; vendas e pedidos estão zerados. Os links não realizam integração automática.
+## O que o protótipo já apresenta
+- Visão geral com indicadores demonstrativos.
+- Catálogo de produtos de fornecedores, disponibilidade informada, custo e preço de venda.
+- Cadastro demonstrativo de fornecedores.
+- Registro de pedidos de teste e avanço manual do fluxo: recebido, validar fornecedor, aguardando envio, enviado e entregue.
+- Calculadora simplificada de preço, lucro e margem.
+- Links para cadastros oficiais dos quatro marketplaces.
+- Layout responsivo para desktop e celular.
 
-## Ordem de implantação
-1. Criar e validar as quatro contas de vendedor.
-2. Criar/aprovar os aplicativos de integração nos portais oficiais.
-3. Definir domínio HTTPS, callbacks e webhooks.
-4. Implantar backend Cloudflare Workers, autenticação e banco.
-5. Implementar OAuth/autorizações, armazenamento seguro de tokens e sincronização.
-6. Testar com contas próprias e validar regras de cada canal antes de operar.
+## Limitações atuais — importante
+Esta entrega é um protótipo de interface. Os registros de produtos, fornecedores e pedidos ficam apenas na memória da página e são perdidos ao atualizar/reabrir. Não há login, banco de dados, persistência, publicação de anúncios, integração API/OAuth, sincronização de pedidos, pagamento, etiqueta ou rastreamento automático. Os produtos e números iniciais são exemplos fictícios para demonstrar o fluxo; não são fornecedores, ofertas ou vendas reais.
 
-## Segurança
-Nunca inserir Client Secret, access token, refresh token ou credenciais privadas no frontend ou no GitHub. Usar secrets do Cloudflare Workers ou cofre seguro no backend. Implementar state anti-CSRF, criptografia em repouso, validação de assinatura de webhooks, idempotência, trilha de auditoria e minimização de dados pessoais.
+## Fluxo operacional proposto
+1. Cadastrar fornecedor, produto, custo, prazo e condição de envio.
+2. Confirmar disponibilidade e preço com o fornecedor antes de ofertar/confirmar cada pedido, conforme as regras do canal.
+3. Receber pedido do marketplace por integração oficial ou lançamento manual provisório.
+4. Validar fornecedor, prazo, custo, endereço e política de envio.
+5. Solicitar expedição ao parceiro e registrar rastreio.
+6. Acompanhar entrega, cancelamento, devolução e conciliação financeira.
 
-## Portais
+## Próximas etapas técnicas
+1. Definir domínio HTTPS e autenticação administrativa.
+2. Criar backend (por exemplo, Cloudflare Workers) e banco de dados com isolamento por organização.
+3. Persistir produtos, fornecedores, custos, pedidos, eventos e auditoria.
+4. Implementar conectores oficiais individualmente, começando pelo Mercado Livre e Shopee, após cadastro e aprovação.
+5. Adicionar webhooks, idempotência, retentativas, conciliação e alertas de disponibilidade.
+6. Implementar permissões, LGPD, retenção mínima e trilha de auditoria.
+7. Testar fluxo de ponta a ponta em ambiente autorizado antes de ativar vendas reais.
+
+## Regras de segurança
+Nunca inserir Client Secret, access token, refresh token, senhas ou dados bancários no frontend ou no GitHub. Guardar segredos no backend (por exemplo, Cloudflare Worker Secrets), criptografar tokens em repouso, validar OAuth state e assinaturas de webhook, mascarar logs e restringir permissões. Não coletar documentos pessoais neste painel de demonstração.
+
+## Portais oficiais
 - Mercado Livre seller: https://www.mercadolivre.com.br/registration
 - Mercado Livre developers: https://developers.mercadolivre.com.br/pt_br
 - TikTok Shop seller: https://seller-br.tiktok.com/account/register
@@ -26,4 +44,4 @@ Nunca inserir Client Secret, access token, refresh token ou credenciais privadas
 - SHEIN seller: https://seller-br.shein.com/step/
 - SHEIN Open Platform: https://open.sheincorp.com/pt
 
-Veja [ONBOARDING.md](ONBOARDING.md) para o roteiro detalhado.
+Consulte [ONBOARDING.md](ONBOARDING.md) para o roteiro de cadastro e autorização.
